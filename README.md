@@ -1,1 +1,1 @@
-# ComfyUI-BG
+# ComfyUI-BJ

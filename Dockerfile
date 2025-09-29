@@ -1,0 +1,21 @@
+FROM runpod/worker-comfyui:5.4.1-base
+
+RUN pip install --upgrade gguf moviepy
+#nodes
+RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite https://github.com/ltdrdata/ComfyUI-Inspire-Pack https://github.com/kijai/ComfyUI-KJNodes https://github.com/kijai/ComfyUI-WanVideoWrapper
+
+# wan2.2
+# - unet
+RUN comfy model download --url https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q5_K_M.gguf --relative-path models/unet/wan --filename wan2.2_i2v_high_noise_14B_Q5_K_M.gguf
+RUN comfy model download --url https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/LowNoise/Wan2.2-I2V-A14B-LowNoise-Q5_K_M.gguf  --relative-path models/unet/wan --filename wan2.2_i2v_low_noise_14B_Q5_K_M.gguf
+# - vae
+RUN comfy model download --url https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors --relative-path models/vae --filename split_files/vae/wan_2.1_vae.safetensors
+# -- 22-H-e8
+RUN comfy model download --url https://huggingface.co/rahul7star/wan2.2Lora/resolve/main/NSFW-22-H-e8.safetensors --relative-path models/loras/wan --filename NSFW-22-H-e8.safetensors
+RUN comfy model download --url https://huggingface.co/rahul7star/wan2.2Lora/resolve/main/NSFW-22-L-e8.safetensors --relative-path models/loras/wan --filename NSFW-22-L-e8.safetensors
+# --BJ
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20I2V%20-%20Blowjob%20-%20HIGH%2014B.safetensors --relative-path models/loras/wan --filename 'Wan2.2 - I2V - Blowjob - HIGH 14B.safetensors'
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20I2V%20-%20Blowjob%20-%20LOW%2014B.safetensors --relative-path models/loras/wan --filename 'Wan2.2 - I2V - Blowjob - LOW 14B.safetensors'
+# --iarcanar
+RUN comfy model download --url https://huggingface.co/iarcanar/wan22_template/resolve/main/wan2.2-i2v-high-oral-insertion-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-high-oral-insertion-v1.0.safetensors
+RUN comfy model download --url https://huggingface.co/iarcanar/wan22_template/resolve/main/wan2.2-i2v-low-oral-insertion-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-low-oral-insertion-v1.0.safetensors
