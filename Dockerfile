@@ -19,3 +19,7 @@ RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/reso
 # --iarcanar
 RUN comfy model download --url https://huggingface.co/iarcanar/wan22_template/resolve/main/wan2.2-i2v-high-oral-insertion-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-high-oral-insertion-v1.0.safetensors
 RUN comfy model download --url https://huggingface.co/iarcanar/wan22_template/resolve/main/wan2.2-i2v-low-oral-insertion-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-low-oral-insertion-v1.0.safetensors
+# -- lightx2v
+RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/low_noise_model.safetensors --relative-path models/loras/wan --filename low_noise_model.safetensors
+RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/high_noise_model.safetensors --relative-path models/loras/wan --filename high_noise_model.safetensors
+#
