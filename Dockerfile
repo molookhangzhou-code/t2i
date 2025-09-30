@@ -2,7 +2,7 @@ FROM runpod/worker-comfyui:5.4.1-base
 
 RUN pip install --upgrade gguf moviepy
 #nodes
-RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite https://github.com/ltdrdata/ComfyUI-Inspire-Pack https://github.com/kijai/ComfyUI-KJNodes https://github.com/kijai/ComfyUI-WanVideoWrapper https://github.com/kijai/ComfyUI-GIMM-VFI
+RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite https://github.com/ltdrdata/ComfyUI-Inspire-Pack https://github.com/kijai/ComfyUI-KJNodes https://github.com/kijai/ComfyUI-WanVideoWrapper https://github.com/kijai/ComfyUI-GIMM-VFI https://github.com/Fannovel16/comfyui_controlnet_aux https://github.com/kijai/ComfyUI-KJNodes https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
 
 # wan2.2
 # - unet
