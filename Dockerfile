@@ -28,6 +28,7 @@ RUN comfy-node-install https://github.com/kijai/ComfyUI-KJNodes
 RUN comfy-node-install https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
 RUN comfy-node-install https://github.com/city96/ComfyUI-GGUF
 RUN comfy-node-install https://github.com/rgthree/rgthree-comfy
+RUN comfy-node-install https://github.com/ClownsharkBatwing/RES4LYF
 
 # wan2.2
 # - unet
