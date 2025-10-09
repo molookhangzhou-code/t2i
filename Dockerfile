@@ -26,7 +26,7 @@ RUN comfy-node-install https://github.com/kijai/ComfyUI-GIMM-VFI
 RUN comfy-node-install https://github.com/Fannovel16/comfyui_controlnet_aux
 RUN comfy-node-install https://github.com/kijai/ComfyUI-KJNodes
 RUN comfy-node-install https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
-
+RUN comfy-node-install https://github.com/city96/ComfyUI-GGUF
 # wan2.2
 # - unet
 RUN comfy model download --url https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q5_K_M.gguf --relative-path models/unet/wan --filename wan2.2_i2v_high_noise_14B_Q5_K_M.gguf
