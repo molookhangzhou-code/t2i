@@ -6,18 +6,14 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # 2) 用 BuildKit 缓存加速 + 同层 update/install + 无推荐包
 #    并在最后清理 apt list 以减小镜像体积
-RUN --mount=type=cache,target=/var/cache/apt \
-    --mount=type=cache,target=/var/lib/apt \
-    set -eux; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends \
-        build-essential \        # gcc g++ make
-        clang \                  #（可选）Triton/部分包更喜欢 clang
-        python3-dev pkg-config;  #（可选）编译Python扩展常用
-    rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential clang python3-dev pkg-config ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 
-# 显式指定编译器（可选，但推荐）
-ENV CC=/usr/bin/gcc CXX=/usr/bin/g++
+ENV CC=/usr/bin/clang CXX=/usr/bin/clang++ \
+    TRITON_CACHE_DIR=/opt/triton-cache \
+    TORCHINDUCTOR_CACHE_DIR=/opt/inductor-cache
+RUN mkdir -p /opt/triton-cache /opt/inductor-cache && chmod -R 777 /opt/triton-cache /opt/inductor-cache
 
 RUN pip install --upgrade gguf moviepy
 #nodes
