@@ -11,11 +11,14 @@ RUN --mount=type=cache,target=/var/cache/apt \
     set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-        build-essential \
-        ca-certificates \
-        tzdata; \
+        build-essential \        # gcc g++ make
+        clang \                  #（可选）Triton/部分包更喜欢 clang
+        python3-dev pkg-config;  #（可选）编译Python扩展常用
     rm -rf /var/lib/apt/lists/*
-    
+
+# 显式指定编译器（可选，但推荐）
+ENV CC=/usr/bin/gcc CXX=/usr/bin/g++
+
 RUN pip install --upgrade gguf moviepy
 #nodes
 RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite https://github.com/ltdrdata/ComfyUI-Inspire-Pack https://github.com/kijai/ComfyUI-KJNodes https://github.com/kijai/ComfyUI-WanVideoWrapper https://github.com/kijai/ComfyUI-GIMM-VFI https://github.com/Fannovel16/comfyui_controlnet_aux https://github.com/kijai/ComfyUI-KJNodes https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
