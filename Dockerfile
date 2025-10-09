@@ -1,6 +1,21 @@
 FROM runpod/worker-comfyui:5.4.1-base
 
-RUN apt-get install build-essential
+# 1) 关闭交互并固定时区（避免 tzdata 提示）
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Etc/UTC
+
+# 2) 用 BuildKit 缓存加速 + 同层 update/install + 无推荐包
+#    并在最后清理 apt list 以减小镜像体积
+RUN --mount=type=cache,target=/var/cache/apt \
+    --mount=type=cache,target=/var/lib/apt \
+    set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        tzdata; \
+    rm -rf /var/lib/apt/lists/*
+    
 RUN pip install --upgrade gguf moviepy
 #nodes
 RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite https://github.com/ltdrdata/ComfyUI-Inspire-Pack https://github.com/kijai/ComfyUI-KJNodes https://github.com/kijai/ComfyUI-WanVideoWrapper https://github.com/kijai/ComfyUI-GIMM-VFI https://github.com/Fannovel16/comfyui_controlnet_aux https://github.com/kijai/ComfyUI-KJNodes https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
