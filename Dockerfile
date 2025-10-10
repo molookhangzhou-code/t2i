@@ -54,3 +54,4 @@ RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.1-I2V-14B-48
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors --relative-path models/loras/wan --filename bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors
 
 RUN pip install 'sageattention==1.0.6'
+RUN comfy-node-install https://github.com/melMass/comfy_mtb
