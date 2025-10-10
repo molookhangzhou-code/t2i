@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.4.1-base
+FROM runpod/worker-comfyui:5.5.0-base
 
 # 1) 关闭交互并固定时区（避免 tzdata 提示）
 ENV DEBIAN_FRONTEND=noninteractive \
