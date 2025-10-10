@@ -52,3 +52,5 @@ RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.2-Lightning/
 RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/high_noise_model.safetensors --relative-path models/loras/wan --filename high_noise_model.safetensors
 RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v/resolve/main/loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors --relative-path models/loras/wan --filename Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors --relative-path models/loras/wan --filename bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors
+
+RUN pip install 'sageattention==1.0.6'
