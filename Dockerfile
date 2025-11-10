@@ -106,4 +106,4 @@ RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/reso
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22_i2v_anal_reverse_cowgirl_pov_high.safetensors --relative-path models/loras/wan --filename wan22_i2v_anal_reverse_cowgirl_pov_high.safetensors
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22_i2v_anal_reverse_cowgirl_pov_low.safetensors --relative-path models/loras/wan --filename wan22_i2v_anal_reverse_cowgirl_pov_low.safetensors
 
-RUN pip install 'sageattention==1.0.6'
+RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle_Advance
