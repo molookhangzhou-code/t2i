@@ -16,19 +16,38 @@ ENV CC=/usr/bin/clang CXX=/usr/bin/clang++ \
 RUN mkdir -p /opt/triton-cache /opt/inductor-cache && chmod -R 777 /opt/triton-cache /opt/inductor-cache
 
 RUN pip install --upgrade gguf moviepy
-#nodes
+
+#nodes - 视频处理相关
 RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation
 RUN comfy-node-install https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
-RUN comfy-node-install https://github.com/ltdrdata/ComfyUI-Inspire-Pack
-RUN comfy-node-install https://github.com/kijai/ComfyUI-KJNodes
-RUN comfy-node-install https://github.com/kijai/ComfyUI-WanVideoWrapper
 RUN comfy-node-install https://github.com/kijai/ComfyUI-GIMM-VFI
-RUN comfy-node-install https://github.com/Fannovel16/comfyui_controlnet_aux
 RUN comfy-node-install https://github.com/kijai/ComfyUI-KJNodes
-RUN comfy-node-install https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
+
+#nodes - Wan视频相关
+RUN comfy-node-install https://github.com/kijai/ComfyUI-WanVideoWrapper
+RUN comfy-node-install https://github.com/stduhpf/ComfyUI-WanMoeKSampler
+
+#nodes - 模型和工具
 RUN comfy-node-install https://github.com/city96/ComfyUI-GGUF
+RUN comfy-node-install https://github.com/ltdrdata/ComfyUI-Inspire-Pack
+RUN comfy-node-install https://github.com/ltdrdata/ComfyUI-Impact-Pack
+RUN comfy-node-install https://github.com/ltdrdata/was-node-suite-comfyui
+
+#nodes - ControlNet和辅助工具
+RUN comfy-node-install https://github.com/Fannovel16/comfyui_controlnet_aux
+RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
+
+#nodes - UI和工作流增强
 RUN comfy-node-install https://github.com/rgthree/rgthree-comfy
+RUN comfy-node-install https://github.com/chrisgoringe/cg-use-everywhere
+RUN comfy-node-install https://github.com/YaserJaradeh/comfyui-yaser-nodes
+RUN comfy-node-install https://github.com/yolain/ComfyUI-Easy-Use
+RUN comfy-node-install https://github.com/ComfyAssets/ComfyUI-KikoTools
+
+#nodes - Inpaint和其他功能
+RUN comfy-node-install https://github.com/iacoposk8/ComfyUI-Fooocus-Inpaint-Wrapper
 RUN comfy-node-install https://github.com/ClownsharkBatwing/RES4LYF
+RUN comfy-node-install https://github.com/melMass/comfy_mtb
 
 # wan2.2
 # - unet
@@ -53,5 +72,38 @@ RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.2-Lightning/
 RUN comfy model download --url https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v/resolve/main/loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors --relative-path models/loras/wan --filename Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors --relative-path models/loras/wan --filename bj_tiny_selftagsvidOnly_set_1_2_3_4_5_w18-000027_converted.safetensors
 
+# --Missionary Sex (性交传教士体位)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20I2V%20-%20Missionary%20Sex%20-%20HIGH%2014B.safetensors --relative-path models/loras/wan --filename 'Wan2.2 - I2V - Missionary Sex - HIGH 14B.safetensors'
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20I2V%20-%20Missionary%20Sex%20-%20LOW%2014B.safetensors --relative-path models/loras/wan --filename 'Wan2.2 - I2V - Missionary Sex - LOW 14B.safetensors'
+
+# --Cumshot (射精)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/23High%20noise-Cumshot%20Aesthetics.safetensors --relative-path models/loras/wan --filename '23High noise-Cumshot Aesthetics.safetensors'
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/56Low%20noise-Cumshot%20Aesthetics.safetensors --relative-path models/loras/wan --filename '56Low noise-Cumshot Aesthetics.safetensors'
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2-i2v-high-cumshot-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-high-cumshot-v1.0.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2-i2v-low-cumshot-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-low-cumshot-v1.0.safetensors
+
+# --Sex Smashcut (性爱快切/场景切换)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2-i2v-high-sex-smashcut-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-high-sex-smashcut-v1.0.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2-i2v-low-sex-smashcut-v1.0.safetensors --relative-path models/loras/wan --filename wan2.2-i2v-low-sex-smashcut-v1.0.safetensors
+
+# --Doggy Style (后入式)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/I2V_doggyslider_high.safetensors --relative-path models/loras/wan --filename I2V_doggyslider_high.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/I2V_doggyslider_low.safetensors --relative-path models/loras/wan --filename I2V_doggyslider_low.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/mql_doggy_a_wan22_t2v_v1_high_noise%20.safetensors --relative-path models/loras/wan --filename 'mql_doggy_a_wan22_t2v_v1_high_noise .safetensors'
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/mql_doggy_a_wan22_t2v_v1_low_noise.safetensors --relative-path models/loras/wan --filename mql_doggy_a_wan22_t2v_v1_low_noise.safetensors
+
+# --POV Missionary (第一人称传教士体位)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/W22_HN_i2v_POV_Missionary_Insertion_v1.safetensors --relative-path models/loras/wan --filename W22_HN_i2v_POV_Missionary_Insertion_v1.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/W22_LN_i2v_POV_Missionary_Insertion_v1.safetensors --relative-path models/loras/wan --filename W22_LN_i2v_POV_Missionary_Insertion_v1.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2_i2v_highnoise_pov_missionary_v1.0.safetensors --relative-path models/loras/wan --filename wan2.2_i2v_highnoise_pov_missionary_v1.0.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan2.2_i2v_lownoise_pov_missionary_v1.0.safetensors --relative-path models/loras/wan --filename wan2.2_i2v_lownoise_pov_missionary_v1.0.safetensors
+
+# --BreastPlay (乳交/玩弄胸部)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2_BreastPlay-v1-HighNoise-I2V_T2V.safetensors --relative-path models/loras/wan --filename Wan2.2_BreastPlay-v1-HighNoise-I2V_T2V.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2_BreastPlay-v1-LowNoise-I2V_T2V.safetensors --relative-path models/loras/wan --filename Wan2.2_BreastPlay-v1-LowNoise-I2V_T2V.safetensors
+
+# --Anal Reverse Cowgirl (肛交反向女上位)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22_i2v_anal_reverse_cowgirl_pov_high.safetensors --relative-path models/loras/wan --filename wan22_i2v_anal_reverse_cowgirl_pov_high.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22_i2v_anal_reverse_cowgirl_pov_low.safetensors --relative-path models/loras/wan --filename wan22_i2v_anal_reverse_cowgirl_pov_low.safetensors
+
 RUN pip install 'sageattention==1.0.6'
-RUN comfy-node-install https://github.com/melMass/comfy_mtb
