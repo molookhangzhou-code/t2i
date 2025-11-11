@@ -108,4 +108,4 @@ RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/reso
 
 RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle_Advance
 RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
-pip install sageattention
+RUN pip install sageattention==2.2.0 --no-build-isolation
