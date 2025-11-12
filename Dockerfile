@@ -111,5 +111,5 @@ RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
  && rm -rf /var/lib/apt/lists/*
- RUN pip install sageattention==2.2.0 --no-build-isolation
+ RUN pip install sageattention==1.0.6 --no-build-isolation
 RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
