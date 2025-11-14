@@ -1,5 +1,10 @@
 FROM runpod/worker-comfyui:5.5.0-base
 
+RUN sed -i \
+    -e 's/^COMFY_API_AVAILABLE_INTERVAL_MS = [0-9]\+/COMFY_API_AVAILABLE_INTERVAL_MS = 500/' \
+    -e 's/^COMFY_API_AVAILABLE_MAX_RETRIES = [0-9]\+/COMFY_API_AVAILABLE_MAX_RETRIES = 2000/' \
+    /handler.py
+
 # 1) 关闭交互并固定时区（避免 tzdata 提示）
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=Etc/UTC
@@ -116,7 +121,3 @@ RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
 RUN comfy model download --url https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/resolve/main/open_clip_model.safetensors --relative-path models/clip --filename CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
 RUN comfy model download --url https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/resolve/main/open_clip_model.safetensors --relative-path models/clip_vision --filename CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
 
-RUN sed -i \
-    -e 's/^COMFY_API_AVAILABLE_INTERVAL_MS = [0-9]\+/COMFY_API_AVAILABLE_INTERVAL_MS = 500/' \
-    -e 's/^COMFY_API_AVAILABLE_MAX_RETRIES = [0-9]\+/COMFY_API_AVAILABLE_MAX_RETRIES = 2000/' \
-    /handler.py
