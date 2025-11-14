@@ -116,8 +116,11 @@ RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
  && rm -rf /var/lib/apt/lists/*
- RUN pip install sageattention==1.0.6 --no-build-isolation
+
+RUN pip install sageattention==1.0.6 --no-build-isolation
+
 RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
+
 RUN comfy model download --url https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/resolve/main/open_clip_model.safetensors --relative-path models/clip --filename CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
 RUN comfy model download --url https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/resolve/main/open_clip_model.safetensors --relative-path models/clip_vision --filename CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
 
