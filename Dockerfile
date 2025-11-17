@@ -127,3 +127,21 @@ RUN comfy model download --url https://huggingface.co/laion/CLIP-ViT-H-14-laion2
 RUN comfy model download --url https://huggingface.co/Kijai/GIMM-VFI_safetensors/resolve/main/gimmvfi_r_arb_lpips_fp32.safetensors --relative-path models/interpolation/gimm-vfi --filename gimmvfi_r_arb_lpips_fp32.safetensors
 
 
+# --Cowgirl (女上位)
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22.r3v3rs3_c0wg1rl-14b-High-i2v_e70.safetensors --relative-path models/loras/wan --filename wan22.r3v3rs3_c0wg1rl-14b-High-i2v_e70.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/wan22.r3v3rs3_c0wg1rl-14b-Low-i2v_e70.safetensors --relative-path models/loras/wan --filename wan22.r3v3rs3_c0wg1rl-14b-High-i2v_e70.safetensors
+
+# --general
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/genitals_helper_v1.0_e219.safetensors --relative-path models/loras/wan --filename genitals_helper_v1.0_e219.safetensors
+
+# --bounceBoobs
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/bounce_test_HighNoise-000005.safetensors --relative-path models/loras/wan --filename bounce_test_HighNoise-000005.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/bounce_test_LowNoise-000005.safetensors --relative-path models/loras/wan --filename bounce_test_HighNoise-000005.safetensors
+
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/slop_twerk_HighNoise_merged3_7_v2.safetensors --relative-path models/loras/wan --filename slop_twerk_HighNoise_merged3_7_v2.safetensors
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/slop_twerk_LowNoise_merged3_7_v2.safetensors --relative-path models/loras/wan --filename slop_twerk_LowNoise_merged3_7_v2.safetensors
+
+# --Hand Job
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20T2V%20-%20POV%20Hand%20Job%20-%20HIGH%2014B.safetensors --relative-path models/loras/wan --filename "Wan2.2 - I2V - Blowjob - HIGH 14B.safetensors"
+RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20T2V%20-%20POV%20Hand%20Job%20-%20LOW%2014B.safetensors --relative-path models/loras/wan --filename "Wan2.2 - I2V - Blowjob - LOW 14B.safetensors"
+
