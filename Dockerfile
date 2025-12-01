@@ -145,3 +145,6 @@ RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/reso
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20T2V%20-%20POV%20Hand%20Job%20-%20HIGH%2014B.safetensors --relative-path models/loras/wan --filename "Wan2.2 - I2V - Blowjob - HIGH 14B.safetensors"
 RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/resolve/main/Wan2.2%20-%20T2V%20-%20POV%20Hand%20Job%20-%20LOW%2014B.safetensors --relative-path models/loras/wan --filename "Wan2.2 - I2V - Blowjob - LOW 14B.safetensors"
 
+COPY modify_handler.py /tmp/modify_handler.py
+
+RUN uv run /tmp/modify_handler.py && rm /tmp/modify_handler.py
