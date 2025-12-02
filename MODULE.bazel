@@ -1,0 +1,23 @@
+"""Bazel module for ComfyUI-BJ Docker image."""
+
+module(
+    name = "comfyui-bj",
+    version = "1.0.0",
+)
+
+# rules_oci for container images (recommended over rules_docker)
+bazel_dep(name = "rules_oci", version = "1.7.5")
+bazel_dep(name = "rules_pkg", version = "0.10.1")
+bazel_dep(name = "aspect_bazel_lib", version = "2.7.1")
+
+# OCI base images
+oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
+
+# Pull the base image
+oci.pull(
+    name = "runpod_worker_comfyui",
+    image = "docker.io/runpod/worker-comfyui",
+    tag = "5.5.0-base",
+    platforms = ["linux/amd64"],
+)
+use_repo(oci, "runpod_worker_comfyui")

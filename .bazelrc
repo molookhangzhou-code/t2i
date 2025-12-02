@@ -1,0 +1,16 @@
+# Bazel configuration
+build --enable_bzlmod
+
+# Platform settings for Docker images
+build --host_platform=@rules_oci//oci:linux_amd64
+build --platforms=@rules_oci//oci:linux_amd64
+
+# Enable remote caching (optional)
+# build --remote_cache=grpc://your-cache-server:9092
+
+# Build optimizations
+build --jobs=auto
+build --experimental_repository_cache_hardlinks
+
+# Docker/OCI specific settings
+build --action_env=DOCKER_HOST

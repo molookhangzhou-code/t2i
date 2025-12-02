@@ -1,0 +1,12 @@
+# Bazel output directories
+/bazel-*
+
+# IDE
+.idea/
+*.swp
+*.swo
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
