@@ -148,3 +148,4 @@ RUN comfy model download --url https://huggingface.co/zzl1183635474/MyModel/reso
 COPY modify_handler.py /tmp/modify_handler.py
 
 RUN uv run /tmp/modify_handler.py && rm /tmp/modify_handler.py
+
