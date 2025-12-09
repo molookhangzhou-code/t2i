@@ -1,0 +1,90 @@
+FROM runpod/worker-comfyui:5.5.0-base
+
+RUN sed -i \
+    -e 's/^COMFY_API_AVAILABLE_INTERVAL_MS = [0-9]\+/COMFY_API_AVAILABLE_INTERVAL_MS = 500/' \
+    -e 's/^COMFY_API_AVAILABLE_MAX_RETRIES = [0-9]\+/COMFY_API_AVAILABLE_MAX_RETRIES = 2000/' \
+    /handler.py
+
+# 1) 关闭交互并固定时区（避免 tzdata 提示）
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Etc/UTC
+
+# 2) 用 BuildKit 缓存加速 + 同层 update/install + 无推荐包
+#    并在最后清理 apt list 以减小镜像体积
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential clang python3-dev pkg-config ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV CC=/usr/bin/clang CXX=/usr/bin/clang++ \
+    TRITON_CACHE_DIR=/opt/triton-cache \
+    TORCHINDUCTOR_CACHE_DIR=/opt/inductor-cache
+RUN mkdir -p /opt/triton-cache /opt/inductor-cache && chmod -R 777 /opt/triton-cache /opt/inductor-cache
+
+RUN pip install --upgrade gguf moviepy
+
+#nodes - 视频处理相关
+RUN comfy-node-install https://github.com/Fannovel16/ComfyUI-Frame-Interpolation
+RUN comfy-node-install https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite
+RUN comfy-node-install https://github.com/kijai/ComfyUI-GIMM-VFI
+RUN comfy-node-install https://github.com/kijai/ComfyUI-KJNodes
+
+#nodes - Wan视频相关
+RUN comfy-node-install https://github.com/kijai/ComfyUI-WanVideoWrapper
+RUN comfy-node-install https://github.com/stduhpf/ComfyUI-WanMoeKSampler
+
+#nodes - 模型和工具
+RUN comfy-node-install https://github.com/city96/ComfyUI-GGUF
+RUN comfy-node-install https://github.com/ltdrdata/ComfyUI-Inspire-Pack
+RUN comfy-node-install https://github.com/ltdrdata/ComfyUI-Impact-Pack
+RUN comfy-node-install https://github.com/ltdrdata/was-node-suite-comfyui
+
+#nodes - ControlNet和辅助工具
+RUN comfy-node-install https://github.com/Fannovel16/comfyui_controlnet_aux
+RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
+
+#nodes - UI和工作流增强
+RUN comfy-node-install https://github.com/rgthree/rgthree-comfy
+RUN comfy-node-install https://github.com/chrisgoringe/cg-use-everywhere
+RUN comfy-node-install https://github.com/YaserJaradeh/comfyui-yaser-nodes
+RUN comfy-node-install https://github.com/yolain/ComfyUI-Easy-Use
+RUN comfy-node-install https://github.com/ComfyAssets/ComfyUI-KikoTools
+
+#nodes - Inpaint和其他功能
+RUN comfy-node-install https://github.com/iacoposk8/ComfyUI-Fooocus-Inpaint-Wrapper
+RUN comfy-node-install https://github.com/ClownsharkBatwing/RES4LYF
+RUN comfy-node-install https://github.com/melMass/comfy_mtb
+
+RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle_Advance
+RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN pip install sageattention==1.0.6 --no-build-isolation
+
+RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
+
+# ========================================
+# 不再在Dockerfile中下载模型！
+# 模型将通过runpod的cached models功能加载
+# ========================================
+
+# 修改 handler.py 以支持 video 通过 URL 上传
+COPY modify_handler.py /tmp/modify_handler.py
+RUN uv run /tmp/modify_handler.py && rm /tmp/modify_handler.py
+
+# ========================================
+# 创建启动脚本：在容器启动时创建符号链接
+# 从 /runpod-volume/huggingface-cache/hub/ 链接到 /comfyui/models/
+# ========================================
+COPY setup_model_links.sh /setup_model_links.sh
+RUN chmod +x /setup_model_links.sh
+
+# 修改入口点，先执行符号链接脚本
+# 注意：runpod/worker-comfyui 的默认入口点是 /start.sh
+# 我们需要在启动前执行我们的脚本
+RUN mv /start.sh /start_original.sh && \
+    echo '#!/bin/bash' > /start.sh && \
+    echo '/setup_model_links.sh' >> /start.sh && \
+    echo 'exec /start_original.sh' >> /start.sh && \
+    chmod +x /start.sh
