@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.5.0-base
+FROM runpod/worker-comfyui:5.6.0-base
 
 RUN sed -i \
     -e 's/^COMFY_API_AVAILABLE_INTERVAL_MS = [0-9]\+/COMFY_API_AVAILABLE_INTERVAL_MS = 500/' \
@@ -7,18 +7,16 @@ RUN sed -i \
 
 # 1) 关闭交互并固定时区（避免 tzdata 提示）
 ENV DEBIAN_FRONTEND=noninteractive \
-    TZ=Etc/UTC
-
-# 2) 用 BuildKit 缓存加速 + 同层 update/install + 无推荐包
-#    并在最后清理 apt list 以减小镜像体积
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential clang python3-dev pkg-config ca-certificates \
- && rm -rf /var/lib/apt/lists/*
-
-ENV CC=/usr/bin/clang CXX=/usr/bin/clang++ \
+    TZ=Etc/UTC \
     TRITON_CACHE_DIR=/opt/triton-cache \
     TORCHINDUCTOR_CACHE_DIR=/opt/inductor-cache
-RUN mkdir -p /opt/triton-cache /opt/inductor-cache && chmod -R 777 /opt/triton-cache /opt/inductor-cache
+
+# 2) 安装 C 编译器和开发库 (Triton 编译 CUDA kernel 需要)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    python3-dev \
+ && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --upgrade gguf moviepy
 
@@ -56,11 +54,9 @@ RUN comfy-node-install https://github.com/melMass/comfy_mtb
 
 RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle_Advance
 RUN comfy-node-install https://github.com/chflame163/ComfyUI_LayerStyle
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
- && rm -rf /var/lib/apt/lists/*
 
-RUN pip install sageattention==1.0.6 --no-build-isolation
+# 安装 sageattention (ComfyUI-WanVideoWrapper 依赖)
+RUN uv pip install sageattention==1.0.6
 
 RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
 
@@ -71,7 +67,7 @@ RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
 
 # 修改 handler.py 以支持 video 通过 URL 上传
 COPY modify_handler.py /tmp/modify_handler.py
-RUN uv run /tmp/modify_handler.py && rm /tmp/modify_handler.py
+RUN python3 /tmp/modify_handler.py && rm /tmp/modify_handler.py
 
 # ========================================
 # 创建启动脚本：在容器启动时创建符号链接
