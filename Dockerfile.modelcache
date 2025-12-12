@@ -67,6 +67,7 @@ RUN comfy-node-install https://github.com/filliptm/ComfyUI_Fill-Nodes
 
 # 修改 handler.py 以支持 video 通过 URL 上传
 COPY modify_handler.py /tmp/modify_handler.py
+
 RUN python3 /tmp/modify_handler.py && rm /tmp/modify_handler.py
 
 # ========================================
