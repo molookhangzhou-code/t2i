@@ -1,18 +1,18 @@
 #!/bin/bash
-# Hybrid build script: Docker build + Bazel management
-# This script handles the complex Dockerfile then integrates with Bazel
+# Docker build script for Z-Image T2I
+# 简化的构建脚本，移除了Bazel支持
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-IMAGE_NAME="${IMAGE_NAME:-comfyui-bj}"
+IMAGE_NAME="${IMAGE_NAME:-comfyui-t2i}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 REGISTRY="${REGISTRY:-}"
 
 echo "=========================================="
-echo "ComfyUI-BJ Docker Build Script"
+echo "Z-Image T2I Docker Build Script"
 echo "=========================================="
 
 # Function to show usage
@@ -20,43 +20,37 @@ usage() {
     echo "Usage: $0 [command]"
     echo ""
     echo "Commands:"
-    echo "  build       Build Docker image using Dockerfile"
-    echo "  bazel       Build using Bazel (base layer only)"
+    echo "  build       Build Docker image (with models embedded)"
+    echo "  modelcache  Build Docker image (for runpod cached models)"
     echo "  push        Push image to registry"
-    echo "  load        Load Bazel tarball to Docker"
-    echo "  clean       Clean Bazel cache"
     echo ""
     echo "Environment Variables:"
-    echo "  IMAGE_NAME  Image name (default: comfyui-bj)"
+    echo "  IMAGE_NAME  Image name (default: comfyui-t2i)"
     echo "  IMAGE_TAG   Image tag (default: latest)"
     echo "  REGISTRY    Registry URL (optional)"
     exit 1
 }
 
-# Docker build (recommended for this complex Dockerfile)
+# Docker build with embedded models
 docker_build() {
     echo "Building Docker image: ${IMAGE_NAME}:${IMAGE_TAG}"
     docker build \
         --progress=plain \
+        -f Dockerfile \
         -t "${IMAGE_NAME}:${IMAGE_TAG}" \
         .
     echo "✓ Docker build complete: ${IMAGE_NAME}:${IMAGE_TAG}"
 }
 
-# Bazel build (for base layer only)
-bazel_build() {
-    echo "Building with Bazel..."
-    bazel build //:comfyui_bj_tarball
-    echo "✓ Bazel build complete"
-    echo "Tarball: bazel-bin/comfyui_bj_tarball/tarball.tar"
-}
-
-# Load Bazel tarball to Docker
-bazel_load() {
-    echo "Loading Bazel tarball to Docker..."
-    bazel build //:comfyui_bj_tarball
-    docker load < bazel-bin/comfyui_bj_tarball/tarball.tar
-    echo "✓ Image loaded: comfyui-bj:bazel"
+# Docker build for modelcache (runpod cached models)
+docker_build_modelcache() {
+    echo "Building Docker image (modelcache): ${IMAGE_NAME}:${IMAGE_TAG}-modelcache"
+    docker build \
+        --progress=plain \
+        -f Dockerfile.modelcache \
+        -t "${IMAGE_NAME}:${IMAGE_TAG}-modelcache" \
+        .
+    echo "✓ Docker build complete: ${IMAGE_NAME}:${IMAGE_TAG}-modelcache"
 }
 
 # Push to registry
@@ -73,29 +67,16 @@ push_image() {
     echo "✓ Push complete: ${FULL_TAG}"
 }
 
-# Clean Bazel cache
-clean() {
-    echo "Cleaning Bazel cache..."
-    bazel clean --expunge
-    echo "✓ Clean complete"
-}
-
 # Main
 case "${1:-build}" in
     build)
         docker_build
         ;;
-    bazel)
-        bazel_build
-        ;;
-    load)
-        bazel_load
+    modelcache)
+        docker_build_modelcache
         ;;
     push)
         push_image
-        ;;
-    clean)
-        clean
         ;;
     help|--help|-h)
         usage
